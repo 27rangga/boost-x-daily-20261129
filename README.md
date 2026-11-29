@@ -15,19 +15,24 @@ Deadline: **29 Nov 2026, 13:00 WIB** (06:00 UTC). Results within 7 days of deadl
 
 ## What this kit is
 
-- `POSTS.json` — a JSON **object** listing 1–4 of the entrant's own X posts
-  (@ucok29953), each a quote of (or reply to) a different one of make.fun's
-  newest posts on x.com/makefunai. Keys "1"–"4".
+- `POSTS.json` — a JSON **object of the list form `{"posts": [...]}`**
+  listing 1–4 of the entrant's own X posts (@ucok29953), each a quote of (or
+  reply to) a different one of make.fun's newest posts on x.com/makefunai.
+  Any other shape (numbered keys, a single `{"url": ...}`) is refused by the
+  gate, so the list form is mandatory even for one post.
 - `main.ts` — Node 22+ program, standard library only, no network. Per the
   harness contract it **copies POSTS.json byte-for-byte to /output/POSTS.json**
   (the two harness runs must write identical bytes). It validates the shape
-  first (object, 1–4 entries, x.com/twitter.com status addresses or bare ids).
+  first (object of the list form `{"posts": [...]}`, 1–4 entries, x.com /
+  twitter.com status addresses or bare ids). In the grader's container the
+  repo is at /bot (read-only) and the output is /output; outside it, run
+  with `MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out`.
 - `LICENSE` — MIT (OSI-approved, as the brief requires).
 
 ## How to run
 
 ```sh
-node --experimental-strip-types main.ts   # writes output/POSTS.json
+mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node --experimental-strip-types main.ts   # writes out/POSTS.json
 ```
 
 ## Still to do before submit (delivery checklist)
@@ -64,10 +69,20 @@ byte-identical; template POSTS.json restored afterwards). `POSTS.json` filled
 each quoting a different @makefunai post, each carrying the fresh play code
 for this bounty); main.ts run twice again, output byte-identical
 (sha256 219bb3ad6f481502f84a8fb816890b20df5ec40b32be5f47fb8b04fd50110e20).
-Post 2 quotes a 16 Nov @makefunai post, which may sit outside the newest-post
-pool — included anyway; posts 1 and 3 quote recent Snag posts. The 4 newest
-@makefunai posts could NOT be read from this VM (x.com returns 403 to the
-guest browser; xcancel 451; web search found no recent @makefunai posts), so
-RANGGA picked the pool posts on his own phone while signed in, and the 3
-quotes were verified one by one in the signed-in device browser. Draft quote
-texts are in the handoff message, not in this kit.
+**CORRECTION 29 Nov ~08:45 WIB (from the official kit, downloaded from
+make.fun): the gate REQUIRES the list form `{"posts": [...]}` — the
+numbered-keys object first used is refused. `POSTS.json` was rewritten to
+the list form and `main.ts` rewritten to copy from the repo (/bot) to
+/output (the first version wrote to a relative ./output, which is the
+read-only /bot in the grader's container and would have failed). Also,
+post 2 (quote of @makefunai 2122068153132064872, 16 Nov) was REMOVED: the
+pool starts at floor post 2126464138864152907, so that quoted post is below
+the pool and including it would refuse the WHOLE entry. Final list: the 2
+quotes of recent Snag posts (2126802318142456025, 2126802662632968376). A
+4th quote URL from Rangga is being verified; if valid (quote of a different
+pool post at/above the floor, carrying the play code) it joins the list.
+The 4 newest @makefunai posts could NOT be read from this VM (x.com returns
+403 to the guest browser; xcancel 451; web search found no recent @makefunai
+posts), so RANGGA picked the pool posts on his own phone while signed in,
+and the quotes were verified one by one in the signed-in device browser.
+Draft quote texts are in the handoff message, not in this kit.
