@@ -1,6 +1,10 @@
 # Boost make.fun's newest posts on X
 
-Entry for https://make.fun/bounty/boost-x-daily-20261129-0000 ($100, top 50 paid).
+[![make.fun · boost-x-daily-20261129-0000](https://make.fun/badge/boost-x-daily-20261129-0000.svg)](https://make.fun/bounty/boost-x-daily-20261129-0000?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261129-0000)
+[![rank](https://make.fun/badge/boost-x-daily-20261129-0000/27rangga/boost-x-daily-20261129/rank.svg)](https://make.fun/bounty/boost-x-daily-20261129-0000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261129-0000)
+[![reward](https://make.fun/badge/boost-x-daily-20261129-0000/27rangga/boost-x-daily-20261129/reward.svg)](https://make.fun/bounty/boost-x-daily-20261129-0000?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261129-0000)
+
+Entry for [make.fun's “Boost make.fun's newest posts on X” bounty](https://make.fun/bounty/boost-x-daily-20261129-0000) ($100, top 50 paid): a Node program that hands in up to 4 of your own X posts, each a quote of a different one of @makefunai's newest posts.
 Deadline: **29 Nov 2026, 13:00 WIB** (06:00 UTC). Results within 7 days of deadline.
 
 ## Why this one is worth it
